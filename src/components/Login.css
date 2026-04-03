@@ -1,0 +1,92 @@
+/* Background */
+.login-content {
+  --background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+/* Center using Ionic scroll part */
+.login-content::part(scroll) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+/* Container */
+.login-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+/* Glass Card */
+.login-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-radius: 16px;
+  padding: 30px 25px;
+  text-align: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  color: #fff;
+
+  /* Animation */
+  animation: fadeSlideIn 0.8s ease forwards;
+}
+
+/* Title */
+.login-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Inputs */
+.input-item {
+  margin-bottom: 15px;
+
+  --background: rgba(255, 255, 255, 0.15);
+  --border-color: transparent;
+
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* Input text color fix */
+ion-input {
+  color: #fff;
+}
+
+/* Button */
+.login-button {
+  margin-top: 20px;
+  --background: #00c6ff;
+  --background-hover: #0072ff;
+
+  --border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Error */
+.error-text {
+  margin-bottom: 15px;
+  font-size: 14px;
+  color: #ff6b6b;
+}
+
+/* ✨ Animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
