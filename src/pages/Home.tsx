@@ -1,6 +1,6 @@
-import { IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
+import { IonButton, IonContent, IonHeader, IonPage, IonTitle, IonToolbar } from '@ionic/react';
 import './Home.css';
-import SearchBar from '../components/SearchBar';
+import Login from '../components/Login';
 
 const Home: React.FC = () => {
   return (
@@ -16,10 +16,17 @@ const Home: React.FC = () => {
             <IonTitle size="large">Blank</IonTitle>
           </IonToolbar>
         </IonHeader>
-        <SearchBar/>
+        <Login/>
       </IonContent>
     </IonPage>
   );
 };
+
+const handleLogout = () => {
+  localStorage.removeItem('auth_token');
+  window.location.href = '/login';
+};
+
+<IonButton onClick={handleLogout}>Logout</IonButton>
 
 export default Home;

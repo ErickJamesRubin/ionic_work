@@ -2,6 +2,8 @@ import { Redirect, Route } from 'react-router-dom';
 import { IonApp, IonRouterOutlet, setupIonicReact } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import Home from './pages/Home';
+import Login from './components/Login';
+import PrivateRoute from './components/PrivateRoute';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/react/css/core.css';
@@ -39,15 +41,23 @@ const App: React.FC = () => (
   <IonApp>
     <IonReactRouter>
       <IonRouterOutlet>
-        <Route exact path="/home">
-          <Home />
-        </Route>
-        <Route exact path="/">
-          <Redirect to="/home" />
-        </Route>
+        {/* Public Route */}
+        <Route path="/login" component={Login} exact />
+
+        {/* Protected Route */}
+        <PrivateRoute path="/home" component={Home} exact />
+
+        {/* Default Redirect */}
+        <Redirect exact from="/" to="/login" />
       </IonRouterOutlet>
     </IonReactRouter>
   </IonApp>
 );
+
+<IonRouterOutlet>
+  <Route path="/login" component={Login} exact />
+  <PrivateRoute path="/home" component={Home} exact />
+  <Route exact path="/" render={() => <Redirect to="/login" />} />
+</IonRouterOutlet>
 
 export default App;
